@@ -10,10 +10,10 @@ class Queue(Construct):
         scope: Construct,
         id_: str,
         *,
-        vpc: ec2.Vpc,
+        vpc: ec2.IVpc,
         subnet_ids: str,
         sg_master: ec2.SecurityGroup,
-        sg_workers: ec2.SecurityGroup
+        sg_workers: ec2.SecurityGroup,
     ):
         super().__init__(scope, id_)
 
@@ -62,7 +62,7 @@ class Queue(Construct):
         )
 
         # https://github.com/aws/aws-cdk/issues/6935#issuecomment-612637197
-        self.redis_cluster.add_dependency(cache_subnet_group)
+        self.redis_cluster.add_resource_dependency(cache_subnet_group)
 
         ssm.StringParameter(
             self,

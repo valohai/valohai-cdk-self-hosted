@@ -8,6 +8,7 @@
       "README.md",
       "cdk*.json",
       "requirements*.txt",
+      "pyproject.toml",
       "source.bat",
       "**/__init__.py",
       "python/__pycache__",
