@@ -49,7 +49,8 @@ Use the `config.yaml` to define AWS Account details:
 ## Prerequisites
 
 * Configure an AWS profile with your credentials by running `aws configure --profile myname` on your workstation.
-* Install Node.js 10.13 or later on your workstation ([nodejs.org](https://nodejs.org/en)). Note that Node.js versions from 13.0.0 to 13.6.0 have compatibility issues with AWS CDK's dependencies. 
+* Install a current LTS release of Node.js on your workstation ([nodejs.org](https://nodejs.org/en)).
+* Install Python 3.10 or later.
 * Install the AWS CDK Toolkit:
 
 ```
@@ -100,7 +101,7 @@ $ cdk synth
 ```
 
 To add additional dependencies, for example other CDK libraries, just add
-them to your `setup.py` file and rerun the `pip install -r requirements.txt`
+them to `requirements.txt` and rerun the `pip install -r requirements.txt`
 command.
 
 ## Removing Valohai resources
