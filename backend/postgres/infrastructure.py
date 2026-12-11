@@ -19,7 +19,7 @@ class Database(Construct):
         super().__init__(scope, id_)
 
         engine = rds.DatabaseInstanceEngine.postgres(
-            version=rds.PostgresEngineVersion.VER_14_3
+            version=rds.PostgresEngineVersion.VER_18
         )
 
         sg_database = ec2.SecurityGroup(
