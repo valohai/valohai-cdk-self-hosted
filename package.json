@@ -1,5 +1,5 @@
 {
   "dependencies": {
-    "cdk-dia": "^0.10.0"
+    "cdk-dia": "^0.12.4"
   }
 }

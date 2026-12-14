@@ -115,6 +115,10 @@ class Valohai(Stack):
             domain=domain,
             environment_name=environment_name,
         )
+        # The user data reads the DB and Redis endpoints from SSM at first boot,
+        # so the instance must not launch before they exist.
+        compute.roi_instance.node.add_dependency(self.database, self.redis)
+
         load_balancer.listener.add_targets(
             "Target", port=8000, targets=[targets.InstanceTarget(compute.roi_instance)]
         )

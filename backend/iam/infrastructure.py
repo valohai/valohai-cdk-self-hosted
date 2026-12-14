@@ -50,7 +50,7 @@ class IAM(Construct):
         )
         self.role_worker.add_managed_policy(worker_policy)
 
-        role_worker_instance_profile = iam.CfnInstanceProfile(
+        _role_worker_instance_profile = iam.CfnInstanceProfile(
             self,
             "ValohaiWorkerInstanceProfile",
             roles=[self.role_worker.role_name],
@@ -203,7 +203,6 @@ class IAM(Construct):
             assumed_by=iam.ServicePrincipal("ec2.amazonaws.com"),
         )
         self.role_master.add_managed_policy(master_policy)
-        
 
         # S3 Access
         multipart_policy_document_json = {
@@ -260,6 +259,9 @@ class IAM(Construct):
             ],
         }
 
-        role_multipart.assumeRolePolicy = iam.PolicyDocument.from_json(
+        # FIXME: This assignment is a no-op: `assumeRolePolicy` is not a property
+        #        of the Python `Role` object, so the synthesized trust policy is still
+        #        the `iam.amazonaws.com` principal given in `assumed_by` above.
+        role_multipart.assumeRolePolicy = iam.PolicyDocument.from_json(  # type: ignore[attr-defined]
             multipart_role_assume_policy_json
         )

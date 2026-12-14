@@ -12,14 +12,14 @@ class Database(Construct):
         scope: Construct,
         id_: str,
         *,
-        vpc: ec2.Vpc,
+        vpc: ec2.IVpc,
         subnets: ec2.SubnetSelection,
-        sg_master: ec2.SecurityGroup
+        sg_master: ec2.SecurityGroup,
     ):
         super().__init__(scope, id_)
 
         engine = rds.DatabaseInstanceEngine.postgres(
-            version=rds.PostgresEngineVersion.VER_14_3
+            version=rds.PostgresEngineVersion.VER_18
         )
 
         sg_database = ec2.SecurityGroup(

@@ -4,7 +4,7 @@ from constructs import Construct
 
 
 class LoadBalancer(Construct):
-    def __init__(self, scope: Construct, id_: str, *, vpc: ec2.Vpc):
+    def __init__(self, scope: Construct, id_: str, *, vpc: ec2.IVpc):
         super().__init__(scope, id_)
 
         self.sg_loadbalancer = ec2.SecurityGroup(

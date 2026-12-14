@@ -4,8 +4,8 @@ import yaml
 
 from backend.component import Valohai
 
-with open("config.yaml", "r") as f:
-    config = yaml.load(f, Loader=yaml.FullLoader)
+with open("config.yaml") as f:
+    config = yaml.safe_load(f)
 
     aws_account_id = str(config["aws_account_id"])
     aws_region = config["aws_region"]

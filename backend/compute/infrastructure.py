@@ -11,7 +11,7 @@ class RoiInstance(Construct):
         scope: Construct,
         id_: str,
         *,
-        vpc: ec2.Vpc,
+        vpc: ec2.IVpc,
         subnets: ec2.SubnetSelection,
         security_group: ec2.SecurityGroup,
         iam_role: iam.Role,
@@ -96,7 +96,9 @@ class RoiInstance(Construct):
             instance_name="valohai-roi",
             machine_image=valohai_roi_image,
             instance_type=ec2.InstanceType("m5a.xlarge"),
-            key_name=master_key_pair.key_name,
+            key_pair=ec2.KeyPair.from_key_pair_name(
+                self, "valohai-master-key-pair-ref", master_key_pair.key_name
+            ),
             vpc=vpc,
             vpc_subnets=subnets,
             security_group=security_group,
